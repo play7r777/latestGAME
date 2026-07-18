@@ -487,8 +487,8 @@ input:focus-visible {
 .selected-count-1 {
   grid-template-columns: 1fr;
 }
-.selected-count-1 .selected-skin-preview img {
-  height: 210px;
+.selected-count-1 .selected-skin-preview > .skin-image-shell {
+  height: 220px;
 }
 .selected-count-1 .selected-skin-preview strong {
   font-size: 15px;

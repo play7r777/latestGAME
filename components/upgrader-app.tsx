@@ -2607,9 +2607,10 @@ export function UpgraderApp({
                   <section
                     className={`weapon-slot selected-source selected-count-${Math.min(source.length, 4)}`}
                   >
-                    {ownedRows
-                      .filter((row) => source.includes(row.instance))
-                      .map(({ instance, skin }) => (
+                    {source.map((instance) => {
+                      const skin = findSkin(instance);
+                      if (!skin) return null;
+                      return (
                         <div key={instance} className="selected-skin-preview">
                           <SkinImage
                             src={skin.image}
@@ -2620,7 +2621,8 @@ export function UpgraderApp({
                             {skin.weapon} · {skin.name}
                           </strong>
                         </div>
-                      ))}
+                      );
+                    })}
                   </section>
                 ) : (
                   <EmptySlot
